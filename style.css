@@ -1,7 +1,9 @@
 :root {
-  --bg-color: #0a0f1b;
-  --font-color: #fefefe;
+  --bg-color: #fefefe;
+  --font-color: #0a0f1b;
   --primary-color: #cf1303;
+  --toggle-color: #636363;
+  --toggle-hover: #404040;
 }
 * {
   margin: 0;
@@ -14,16 +16,27 @@ html {
 body {
   font-size: 1.6rem;
   font-family: Poppins;
-  background: var(--bg-color);
+  background-color: var(--bg-color);
   color: var(--font-color);
   padding: 2rem;
   min-height: 100vh;
+  transition: background-color 0.3s ease;
 }
+.dark {
+  --bg-color: #0a0f1b;
+  --font-color: #fefefe;
+  --primary-color: #cf1303;
+  --toggle-color: #ff4d4d;
+  --toggle-hover: hsl(0, 100%, 56%);
+}
+
 h1 {
   color: var(--primary-color);
   text-transform: uppercase;
   margin-bottom: 2rem;
 }
+
+/* Search Input */
 .search-box {
   display: flex;
 }
@@ -33,7 +46,7 @@ h1 {
   padding: 5px 8px;
   font-size: 1.6rem;
   outline: none;
-  border: 2px solid #fff;
+  border: 2px solid #f59c94;
   border-top-left-radius: 5px;
   border-bottom-left-radius: 5px;
   transition: border-color 0.3s ease;
@@ -43,7 +56,7 @@ h1 {
 }
 .search-box button {
   padding: 3px 10px;
-  color: var(--font-color);
+  color: #fefefe;
   background-color: var(--primary-color);
   border: none;
   border-top-right-radius: 5px;
@@ -54,12 +67,15 @@ h1 {
 .search-box button:hover {
   background-color: hsl(5, 97%, 50%);
 }
+
 hr {
   border: none;
   height: 3px;
   margin: 1rem 0 2rem;
   background: var(--primary-color);
 }
+
+/* Movie Result Display */
 .movie-result {
   display: flex;
   gap: 4rem;
@@ -72,6 +88,11 @@ hr {
   height: 350px;
   width: 100%;
   max-width: 300px;
+}
+.movie-result .error-image {
+  height: 450px;
+  width: 100%;
+  max-width: 400px;
 }
 .movie-result .movie-details {
   width: 100%;
@@ -87,11 +108,58 @@ hr {
   margin: auto 0;
 }
 
+/* Spinner */
+.spinner {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--bg-color);
+  width: 40px;
+  height: 40px;
+  border: 4px solid #666666;
+  border-top: 4px solid #cf1303;
+  border-radius: 50%;
+  margin: 0 auto;
+  animation: spin 1s linear infinite;
+}
+.hidden {
+  display: none;
+}
+/* UI theme toggle */
+.mode-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background-color: var(--toggle-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.mode-toggle:hover {
+  background-color: var(--toggle-hover);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (max-width: 576px) {
   .movie-result {
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    align-items: center;
   }
   .movie-result img {
     width: 100%;

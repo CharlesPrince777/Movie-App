@@ -1,40 +1,39 @@
 // Movies Search App
+import { themeSwitcher, switchTheme } from "./theme-toggle.js";
+import { searchMovie } from "./search-function.js";
+import { resultDisplay, displayMovie, displayError } from "./display.js";
 
-const apiKey = `43a59e4c`;
 const movieInput = document.getElementById("movie-input");
 const searchBtn = document.querySelector(".search-btn");
-const resultDisplay = document.querySelector(".movie-result");
+const loaderAnimation = document.querySelector(".spinner");
 
-searchBtn.addEventListener("click", () => {
-  resultDisplay.innerHTML = "";
-  const movieName = movieInput.value;
-  if (movieName.trim() !== "") {
-    fetchMovie(movieName);
+themeSwitcher.addEventListener("click", switchTheme);
+
+searchBtn.addEventListener("click", async () => {
+  const title = movieInput.value;
+  if (title !== "") {
+    resultDisplay.innerHTML = "";
+    loading();
+    try {
+      const data = await searchMovie(title);
+      if (data.Response === "False") {
+        throw new Error();
+      }
+      displayMovie(data);
+    } catch (error) {
+      displayError();
+    } finally {
+      stopLoading();
+    }
   }
+
+  movieInput.value = "";
 });
 
-async function fetchMovie(name) {
-  try {
-    const res = await fetch(
-      `http://www.omdbapi.com/?t=${encodeURIComponent(name)}&apikey=${apiKey}`,
-    );
-    const data = await res.json();
-    if (data.Response === "False") {
-      throw new Error(data.Error);
-    }
-    const { Poster, Title, Year, Genre, imdbRating, Plot, Runtime } = data;
-    resultDisplay.innerHTML = `
-    <img src="${Poster}" alt="${Title}">
-    <div class="movie-details">
-        <h2>${Title}</h2>
-        <p>Year: ${Year}</p>
-        <p>Genre: ${Genre}</p>
-        <p>Runtime: ${Runtime}</p>
-        <p>IMDb Rating: ${imdbRating}</p>
-        <p class="plot">Plot: ${Plot}</p>
-    </div>
-    `;
-  } catch (error) {
-    resultDisplay.innerHTML = `<p class="error">${error.message}</p>`;
-  }
+function loading() {
+  loaderAnimation.classList.remove("hidden");
+}
+
+function stopLoading() {
+  loaderAnimation.classList.add("hidden");
 }
